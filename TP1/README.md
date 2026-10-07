@@ -1,36 +1,31 @@
 
-ETAPE 1 : 
+ETAPE 1 :
+1) une machine virtuelle, c'est un espace d'une machine auquel on alloue des ressources ( de la machines sur laquelle la vm tourne ). Elle contient un environnement complet, partant de l'os. On peut creer une vm a partir d'une image.
 
-question 1 : une machine virtuelle, c'est un espace d'une machine auquel on alloue des ressources ( de la machines ur laquelle la vm est ). Elle contient, un environnement complet de developpement partant de l'os. On peut creer une vm a partir d'une image.
+2) Séparation des différents services pour une même application.
+   optimisation des ressources ( cpu, ram, espace disque) d'une même machine hote. Les ressources sont mutualisés pour faire fonctionner plusieurs VM si l'on veut.
 
-question 2 : Separation des differents service pour une meme application, et optimisation des ressources d'une meme machine hote. Les ressources ( cpu, ram, espace memoire) sont optimise pour faire fonctionner plusieurs VM si l'on veut.
-
-question 3 : La machine virtuelle est une partie de notre ordiateur cloisonne et ce qu'il se passe dedans reste dedans. Elle a des ressources de la machine hote mais pas toute, donc elle peut etre plus lente mais permet de travailler sur un os different par exemple.
-
-
-on est en 172.17.0.2 cnt1 et 10.0.2.15 VM1 on remarque qu'on peut ping dans les 2 sens. 
+3) La machine virtuelle est une partie cloisonnée de notre ordinateur et ce qui se passe dedans reste dedans. Elle ne dispose que d'une partie des ressources de la machine hôte, donc elle peut être plus lente mais permet par exemple de travailler sur un os différent.
 
 ETAPE 2 : 
+1) Un conteneur docker un environnemment d'execution sur la machine hote qui contient ses prores librairies, et dépendances. 
 
-1) Un conteneur docker un environnemment d'execution sur la machine hote qui contient ses prores librairies, et dependance. 
+2) Il n'y a pas d'os complet dans le conteneur alors que sur la vm oui. Puis c'est bien plus leger qu'une VM, c'est tres portatif. 
 
-2) Il n'y a pas d'os entre dans le conteneur alors que sur la vm oui. Puis c'est bien plus leger qu'une VM, c'est tres portatif. 
-
-3) Parce que c'est tres leger et que ca permet de separer les services. C'est aussi tres facilement reproductible et rapidement. 
+3) Parce que c'est très léger et que ca permet de séparer les services. C'est aussi très facilement reproductible et démarrent rapidement.
 
 ETAPE 3 : 
-
-1) Un Dockerfile, est plus simple pour creer plusieurs containeur, car si l'on veut modifier l'environnement creer pour une image il suffit de le modifier lui seul et pas relancer toute les commandes manuelles. c'est reproductible et facile a envoyer. 
-
-2) Une image docker est le modele reproductible de l'environnement qui permet de creer et demarrer un container. Le container est l'environnement d'exection lance. 
-
-Cela fonctionne si on a la fait le lien entre la vm et le service calculator sur les bon ports (5550:80)
+1) Un Dockerfile est plus simple pour créer plusieurs conteneurs : si l'on veut modifier l'environnement d'une image, il suffit de modifier ce seul fichier au lieu de relancer toutes les commandes manuelles. C'est reproductible et facile à partager.
+   
+2) Une image docker est le modèle reproductible de l'environnement qui permet de créer et demarrer un container. Le conteneur est l'instance en cours d'exécution de cette image.
 
 ETAPE 4 : 
+1) le docker compose est plus rapide (une seule commande : docker compose up) lance tous les conteneurs au lieu de démarrer un par un. en plus tout est décrit au même endroit donc moins de sources d'erreurs.
 
-le docker compose est plus rapide. 
+2) C'est le descriptif de l'application multi-conteneurs : il déclare chaque service (image ou build, ports, réseaux, dépendances). Il structure la configuration.
 
-il a pour but de structurer les fichers. 
+3) Il ne gère qu'un seul hôte : pas de déploiement réparti sur plusieurs machines.
+   si on modifie le docker compose et qu'on relance, le compose recrée les conteneurs donc l'application est coupée le temps du redémarrage.
 
 
 
